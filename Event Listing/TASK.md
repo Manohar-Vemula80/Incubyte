@@ -31,4 +31,4 @@ Implement protected retrieval of all upcoming events (`GET /api/events`) sorted 
 - Integration tests in `backend/src/tests/events.test.js`.
 
 ## 9. Completion Status
-In Progress
+Completed

@@ -36,4 +36,4 @@ Implement admin-only event creation (`POST /api/events`) enforcing schema valida
 - Integration tests in `backend/src/tests/events.test.js`.
 
 ## 9. Completion Status
-In Progress
+Completed
