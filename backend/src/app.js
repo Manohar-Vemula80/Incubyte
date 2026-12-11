@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const errorHandler = require('./middleware/errorHandler');
+const authRoutes = require('./routes/authRoutes');
 
 const app = express();
 
@@ -14,7 +15,7 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Routes will be mounted here as features are implemented
+app.use('/api/auth', authRoutes);
 
 app.use((req, res) => {
   res.status(404).json({

@@ -1,6 +1,7 @@
 const dotenv = require('dotenv');
 const app = require('./app');
 const { connectDB } = require('./config/db');
+const { ensureAdminSeeded } = require('./utils/seedAdmin');
 
 dotenv.config();
 
@@ -10,6 +11,9 @@ async function startServer() {
   try {
     await connectDB(process.env.MONGODB_URI);
     console.log('Connected to MongoDB');
+
+    await ensureAdminSeeded();
+    console.log('Default admin account verified');
 
     app.listen(PORT, () => {
       console.log(`Server listening on port ${PORT}`);

@@ -33,4 +33,4 @@ Enforce role-based permissions (`user` vs `admin`) across backend endpoints and 
 - RBAC and admin seed tests in `backend/src/tests/auth.test.js`.
 
 ## 9. Completion Status
-In Progress
+Completed
