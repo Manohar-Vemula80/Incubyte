@@ -38,4 +38,4 @@ Implement protected ticket booking (`POST /api/events/:id/book`) enforcing ticke
 - Integration tests in `backend/src/tests/bookings.test.js` including concurrency/oversell prevention checks.
 
 ## 9. Completion Status
-In Progress
+Completed

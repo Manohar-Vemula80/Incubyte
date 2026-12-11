@@ -32,4 +32,4 @@ Allow authenticated users to view their complete personal booking history (`GET 
 - Integration tests in `backend/src/tests/bookings.test.js`.
 
 ## 9. Completion Status
-In Progress
+Completed

@@ -32,4 +32,4 @@ Implement admin-only seat addition (`POST /api/events/:id/add-seats`) and atomic
 - Integration tests in `backend/src/tests/bookings.test.js`.
 
 ## 9. Completion Status
-In Progress
+Completed

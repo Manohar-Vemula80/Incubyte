@@ -32,4 +32,4 @@ Implement booking cancellation (`POST /api/bookings/:id/cancel`) enforcing booki
 - Integration tests in `backend/src/tests/bookings.test.js`.
 
 ## 9. Completion Status
-In Progress
+Completed
