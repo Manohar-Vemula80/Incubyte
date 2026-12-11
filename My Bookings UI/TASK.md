@@ -28,4 +28,4 @@ Create the "My Bookings" page displaying the logged-in user's booking history wi
 - `MyBookingsPage.test.jsx` in Jest + React Testing Library.
 
 ## 9. Completion Status
-In Progress
+Completed
