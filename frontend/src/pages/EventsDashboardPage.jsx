@@ -16,6 +16,7 @@ import { useAuth } from '../context/AuthContext';
 import { eventsApi, bookingsApi, getErrorMessage } from '../api/client';
 import EventCard from '../components/EventCard';
 import BookingModal from '../components/BookingModal';
+import FloatingEventPass from '../components/FloatingEventPass';
 
 const INITIAL_FILTERS = {
   name: '',
@@ -166,15 +167,20 @@ export default function EventsDashboardPage() {
             </div>
           </div>
 
-          {isAdmin && (
-            <Link
-              to="/admin"
-              className="btn-shine inline-flex shrink-0 items-center gap-2 self-start rounded-2xl bg-white px-5 py-3 text-sm font-bold text-indigo-700 shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-indigo-50 hover:shadow-xl active:scale-95 lg:self-center"
-            >
-              <PlusCircle className="h-4 w-4" />
-              <span>Add / Manage Events</span>
-            </Link>
-          )}
+          <div className="flex flex-col items-start gap-4 lg:items-end">
+            <div className="hidden md:block">
+              <FloatingEventPass />
+            </div>
+            {isAdmin && (
+              <Link
+                to="/admin"
+                className="btn-shine inline-flex shrink-0 items-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-bold text-indigo-700 shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-indigo-50 hover:shadow-xl active:scale-95"
+              >
+                <PlusCircle className="h-4 w-4" />
+                <span>Add / Manage Events</span>
+              </Link>
+            )}
+          </div>
         </div>
       </section>
 

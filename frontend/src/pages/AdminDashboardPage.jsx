@@ -441,9 +441,6 @@ export default function AdminDashboardPage() {
                 CATEGORY_ACCENTS[ev.category?.toLowerCase()] || CATEGORY_ACCENTS.other;
               const isPast = new Date(ev.dateTime) <= new Date();
               const isSoldOut = ev.seatsAvailable <= 0;
-              const seatPercent = isSoldOut
-                ? 0
-                : Math.min(100, Math.max(10, Math.round((ev.seatsAvailable / 150) * 100)));
 
               return (
                 <article
@@ -526,13 +523,6 @@ export default function AdminDashboardPage() {
                         <span>Delete</span>
                       </button>
                     </div>
-                  </div>
-
-                  <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                    <div
-                      className={`h-full rounded-full bg-gradient-to-r transition-all duration-500 ${accent.bar}`}
-                      style={{ width: `${seatPercent}%` }}
-                    />
                   </div>
 
                   <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-dashed border-slate-200 pt-3.5">

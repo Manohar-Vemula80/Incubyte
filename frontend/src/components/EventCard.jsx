@@ -41,7 +41,6 @@ export default function EventCard({ event, onBookClick, index = 0 }) {
 
   const theme = CATEGORY_THEMES[event.category?.toLowerCase()] || CATEGORY_THEMES.default;
   const CategoryIcon = theme.Icon;
-  const seatFillPercent = isSoldOut ? 0 : Math.min(100, Math.max(12, Math.round((event.seatsAvailable / 150) * 100)));
 
   let buttonLabel = 'Book Tickets';
   if (hasStarted) buttonLabel = 'Event Started';
@@ -54,7 +53,7 @@ export default function EventCard({ event, onBookClick, index = 0 }) {
     >
       <div>
         <div
-          className={`relative flex h-16 items-center justify-between overflow-hidden bg-gradient-to-r px-5 ${theme.gradient}`}
+          className={`holo-sheen relative flex h-16 items-center justify-between overflow-hidden bg-gradient-to-r px-5 ${theme.gradient}`}
         >
           <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-45" />
           <CategoryIcon className="pointer-events-none absolute -right-2 -top-2 h-16 w-16 rotate-12 text-white/15 transition-transform duration-500 group-hover:rotate-0 group-hover:scale-110" />
@@ -129,15 +128,6 @@ export default function EventCard({ event, onBookClick, index = 0 }) {
               </dd>
             </div>
           </dl>
-
-          <div className="mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-            <div
-              className={`h-full rounded-full transition-all duration-700 ${
-                isSoldOut ? 'bg-rose-400' : isLowSeats ? 'bg-amber-500' : theme.bar
-              }`}
-              style={{ width: `${seatFillPercent}%` }}
-            />
-          </div>
         </div>
       </div>
 

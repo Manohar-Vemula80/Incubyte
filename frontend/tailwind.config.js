@@ -46,6 +46,14 @@ export default {
           '0%': { opacity: '0', transform: 'scale(0.9)' },
           '70%': { opacity: '1', transform: 'scale(1.03)' },
           '100%': { opacity: '1', transform: 'scale(1)' }
+        },
+        passFloat: {
+          '0%, 100%': { transform: 'translateY(0px) rotate(-1.5deg)' },
+          '50%': { transform: 'translateY(-10px) rotate(1.5deg)' }
+        },
+        eqBar: {
+          '0%, 100%': { transform: 'scaleY(0.45)', opacity: '0.6' },
+          '50%': { transform: 'scaleY(1)', opacity: '1' }
         }
       },
       animation: {
@@ -56,7 +64,9 @@ export default {
         'float-reverse': 'floatReverse 9s ease-in-out infinite',
         'gradient-shift': 'gradientShift 8s ease infinite',
         'glow-pulse': 'glowPulse 3s ease-in-out infinite',
-        'pop-bounce': 'popBounce 0.35s cubic-bezier(0.16, 1, 0.3, 1) both'
+        'pop-bounce': 'popBounce 0.35s cubic-bezier(0.16, 1, 0.3, 1) both',
+        'pass-float': 'passFloat 5s ease-in-out infinite',
+        'eq-bar': 'eqBar 1.2s ease-in-out infinite'
       }
     }
   },
