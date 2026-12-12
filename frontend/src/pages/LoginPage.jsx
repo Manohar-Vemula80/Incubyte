@@ -27,12 +27,6 @@ export default function LoginPage() {
     }
   };
 
-  const fillDemoAdmin = () => {
-    setEmail('admin@eventbook.com');
-    setPassword('Admin@123');
-    setError('');
-  };
-
   return (
     <div className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-md flex-col justify-center px-4 py-12">
       <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 p-8 shadow-xl shadow-indigo-500/5 backdrop-blur-md animate-fade-in-up transition-shadow duration-300 hover:shadow-2xl hover:shadow-indigo-500/10">
@@ -93,22 +87,6 @@ export default function LoginPage() {
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
-
-        <div className="mt-5 rounded-xl border border-indigo-100 bg-indigo-50/70 p-3.5 text-xs text-indigo-900">
-          <div className="flex items-center justify-between gap-2">
-            <div>
-              <p className="font-semibold">Demo Admin Account</p>
-              <p className="mt-0.5 text-indigo-700">admin@eventbook.com / Admin@123</p>
-            </div>
-            <button
-              type="button"
-              onClick={fillDemoAdmin}
-              className="rounded-lg bg-white px-2.5 py-1.5 font-semibold text-indigo-700 shadow-sm ring-1 ring-indigo-200 hover:bg-indigo-50"
-            >
-              Fill Admin
-            </button>
-          </div>
-        </div>
 
         <p className="mt-6 text-center text-sm text-slate-600">
           Don&apos;t have an account?{' '}

@@ -138,7 +138,7 @@ The React SPA runs at **`http://localhost:5173`** and proxies `/api/*` requests 
 ### Default Admin Credentials (for testing Admin Panel)
 - **Email**: `admin@eventbook.com`
 - **Password**: `Admin@123`
-*(A convenient "Fill Admin" helper button is also available on the Login page.)*
+*(Or register a new Admin account directly from the Sign Up page.)*
 
 ---
 
