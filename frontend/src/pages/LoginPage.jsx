@@ -66,14 +66,16 @@ export default function LoginPage() {
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+              <form onSubmit={handleSubmit} autoComplete="off" className="mt-6 space-y-4">
                 <div>
                   <label htmlFor="login-email" className="block text-sm font-medium text-purple-100">
                     Email
                   </label>
                   <input
                     id="login-email"
+                    name="login-email"
                     type="email"
+                    autoComplete="off"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
@@ -88,7 +90,9 @@ export default function LoginPage() {
                   </label>
                   <input
                     id="login-password"
+                    name="login-password"
                     type="password"
+                    autoComplete="new-password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"

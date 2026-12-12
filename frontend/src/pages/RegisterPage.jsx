@@ -68,14 +68,16 @@ export default function RegisterPage() {
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+              <form onSubmit={handleSubmit} autoComplete="off" className="mt-6 space-y-4">
                 <div>
                   <label htmlFor="reg-name" className="block text-sm font-medium text-purple-100">
                     Full Name
                   </label>
                   <input
                     id="reg-name"
+                    name="reg-name"
                     type="text"
+                    autoComplete="off"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Jane Doe"
@@ -90,7 +92,9 @@ export default function RegisterPage() {
                   </label>
                   <input
                     id="reg-email"
+                    name="reg-email"
                     type="email"
+                    autoComplete="off"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="jane@example.com"
@@ -105,7 +109,9 @@ export default function RegisterPage() {
                   </label>
                   <input
                     id="reg-password"
+                    name="reg-password"
                     type="password"
+                    autoComplete="new-password"
                     minLength={6}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
