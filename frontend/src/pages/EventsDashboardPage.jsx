@@ -139,13 +139,28 @@ export default function EventsDashboardPage() {
           style={{ animationDelay: '1.5s' }}
         />
 
-        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div>
+        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-8">
+          <div className="hidden shrink-0 lg:block">
+            <FloatingEventPass variant="hero" />
+          </div>
+
+          <div className="flex-1">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold text-indigo-50 backdrop-blur-md">
               <Sparkles className="h-3.5 w-3.5 text-amber-300" />
               <span>Instant Seat Confirmation · Live Availability</span>
             </div>
-            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Upcoming Events</h1>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Upcoming Events</h1>
+              {isAdmin && (
+                <Link
+                  to="/admin"
+                  className="btn-shine inline-flex shrink-0 items-center gap-2 rounded-2xl bg-white px-5 py-2.5 text-sm font-bold text-indigo-700 shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-indigo-50 hover:shadow-xl active:scale-95"
+                >
+                  <PlusCircle className="h-4 w-4" />
+                  <span>Add / Manage Events</span>
+                </Link>
+              )}
+            </div>
             <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-indigo-100 sm:text-base">
               Discover live concerts, conferences, sports fixtures, and theatre shows. Filter by
               venue, category, dates, or budget and reserve your seats instantly.
@@ -165,21 +180,6 @@ export default function EventsDashboardPage() {
                 <span>5 Categories</span>
               </div>
             </div>
-          </div>
-
-          <div className="flex flex-col items-start gap-4 lg:items-end">
-            <div className="hidden md:block">
-              <FloatingEventPass />
-            </div>
-            {isAdmin && (
-              <Link
-                to="/admin"
-                className="btn-shine inline-flex shrink-0 items-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-bold text-indigo-700 shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-indigo-50 hover:shadow-xl active:scale-95"
-              >
-                <PlusCircle className="h-4 w-4" />
-                <span>Add / Manage Events</span>
-              </Link>
-            )}
           </div>
         </div>
       </section>

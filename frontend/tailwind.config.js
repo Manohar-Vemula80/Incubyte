@@ -54,6 +54,22 @@ export default {
         eqBar: {
           '0%, 100%': { transform: 'scaleY(0.45)', opacity: '0.6' },
           '50%': { transform: 'scaleY(1)', opacity: '1' }
+        },
+        tilt3d: {
+          '0%, 100%': { transform: 'rotateX(5deg) rotateY(-8deg) translateY(0px)' },
+          '50%': { transform: 'rotateX(-4deg) rotateY(8deg) translateY(-8px)' }
+        },
+        spotlightLeft: {
+          '0%, 100%': { transform: 'rotate(-18deg) scaleY(1)' },
+          '50%': { transform: 'rotate(14deg) scaleY(1.08)' }
+        },
+        spotlightRight: {
+          '0%, 100%': { transform: 'rotate(18deg) scaleY(1)' },
+          '50%': { transform: 'rotate(-14deg) scaleY(1.08)' }
+        },
+        bounce3d: {
+          '0%, 100%': { transform: 'translateY(0px) scale(1)' },
+          '50%': { transform: 'translateY(-10px) scale(1.08)' }
         }
       },
       animation: {
@@ -66,7 +82,11 @@ export default {
         'glow-pulse': 'glowPulse 3s ease-in-out infinite',
         'pop-bounce': 'popBounce 0.35s cubic-bezier(0.16, 1, 0.3, 1) both',
         'pass-float': 'passFloat 5s ease-in-out infinite',
-        'eq-bar': 'eqBar 1.2s ease-in-out infinite'
+        'eq-bar': 'eqBar 1.2s ease-in-out infinite',
+        'tilt-3d': 'tilt3d 6s ease-in-out infinite',
+        'spotlight-left': 'spotlightLeft 4.5s ease-in-out infinite',
+        'spotlight-right': 'spotlightRight 4.5s ease-in-out infinite',
+        'bounce-3d': 'bounce3d 2.4s ease-in-out infinite'
       }
     }
   },

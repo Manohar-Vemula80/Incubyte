@@ -83,6 +83,50 @@
   pointer-events: none;
 }
 
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@keyframes orbit3dSpin {
+  0% {
+    transform: rotateX(68deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(68deg) rotateZ(360deg);
+  }
+}
+
+.animate-orbit-3d {
+  animation: orbit3dSpin 5s linear infinite;
+}
+
+@keyframes curtainWave {
+  0%,
+  100% {
+    transform: scaleX(1) skewY(0deg);
+  }
+  50% {
+    transform: scaleX(0.86) skewY(2deg);
+  }
+}
+
+.animate-curtain-wave {
+  animation: curtainWave 3.5s ease-in-out infinite;
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+}
+
+.card-3d:hover {
+  transform: perspective(1000px) rotateX(3deg) rotateY(-3deg) translateY(-8px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

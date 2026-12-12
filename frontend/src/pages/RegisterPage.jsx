@@ -31,11 +31,14 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-md flex-col justify-center px-4 py-10">
-      <div className="mb-6 hidden sm:block">
-        <FloatingEventPass compact />
-      </div>
-      <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 p-8 shadow-xl shadow-indigo-500/5 backdrop-blur-md animate-fade-in-up transition-shadow duration-300 hover:shadow-2xl hover:shadow-indigo-500/10">
+    <div className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-5xl items-center px-4 py-10 sm:px-6 lg:px-8">
+      <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        <div className="hidden lg:col-span-6 lg:block animate-fade-in-up">
+          <FloatingEventPass variant="panel" />
+        </div>
+
+        <div className="lg:col-span-6">
+          <div className="relative mx-auto max-w-md overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 p-8 shadow-xl shadow-indigo-500/5 backdrop-blur-md animate-fade-in-up transition-shadow duration-300 hover:shadow-2xl hover:shadow-indigo-500/10">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-500" />
         <div className="text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/30 animate-float-slow animate-glow-pulse">
@@ -165,10 +168,12 @@ export default function RegisterPage() {
 
         <p className="mt-6 text-center text-sm text-slate-600">
           Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-indigo-600 hover:text-indigo-700">
-            Sign in
-          </Link>
-        </p>
+            <Link to="/login" className="font-semibold text-indigo-600 hover:text-indigo-700">
+              Sign in
+            </Link>
+          </p>
+          </div>
+        </div>
       </div>
     </div>
   );

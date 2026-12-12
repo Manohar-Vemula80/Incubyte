@@ -39,7 +39,8 @@ export default function EventCard({ event, onBookClick, index = 0 }) {
   const isDisabled = isSoldOut || hasStarted;
   const isLowSeats = !isDisabled && event.seatsAvailable <= 10;
 
-  const theme = CATEGORY_THEMES[event.category?.toLowerCase()] || CATEGORY_THEMES.default;
+  const catKey = event.category?.toLowerCase();
+  const theme = CATEGORY_THEMES[catKey] || CATEGORY_THEMES.default;
   const CategoryIcon = theme.Icon;
 
   let buttonLabel = 'Book Tickets';
@@ -49,14 +50,49 @@ export default function EventCard({ event, onBookClick, index = 0 }) {
   return (
     <article
       style={{ animationDelay: `${Math.min(index, 8) * 75}ms` }}
-      className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-sm animate-fade-in-up transition-all duration-300 hover:-translate-y-2 hover:border-indigo-200 hover:shadow-2xl hover:shadow-indigo-500/15"
+      className="card-3d group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-sm animate-fade-in-up hover:border-indigo-200 hover:shadow-2xl hover:shadow-indigo-500/15"
     >
       <div>
         <div
-          className={`holo-sheen relative flex h-16 items-center justify-between overflow-hidden bg-gradient-to-r px-5 ${theme.gradient}`}
+          className={`holo-sheen relative flex h-20 items-center justify-between overflow-hidden bg-gradient-to-r px-5 ${theme.gradient}`}
         >
           <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-45" />
-          <CategoryIcon className="pointer-events-none absolute -right-2 -top-2 h-16 w-16 rotate-12 text-white/15 transition-transform duration-500 group-hover:rotate-0 group-hover:scale-110" />
+
+          {catKey === 'concert' && (
+            <>
+              <div className="pointer-events-none absolute -top-4 left-1/3 h-24 w-10 origin-top bg-gradient-to-b from-white/30 to-transparent blur-sm animate-spotlight-left" />
+              <div className="pointer-events-none absolute bottom-2 right-16 flex h-7 items-end gap-1 opacity-75">
+                {[0, 1, 2, 3].map((b) => (
+                  <span
+                    key={b}
+                    style={{ animationDelay: `${b * 130}ms` }}
+                    className="h-full w-1 origin-bottom rounded-full bg-white/80 animate-eq-bar"
+                  />
+                ))}
+              </div>
+            </>
+          )}
+
+          {catKey === 'theatre' && (
+            <>
+              <div className="pointer-events-none absolute inset-y-0 left-0 w-8 origin-left bg-gradient-to-r from-rose-900/50 to-transparent animate-curtain-wave" />
+              <div className="pointer-events-none absolute inset-y-0 right-0 w-8 origin-right bg-gradient-to-l from-rose-900/50 to-transparent animate-curtain-wave" />
+            </>
+          )}
+
+          {catKey === 'sports' && (
+            <div className="perspective-1000 pointer-events-none absolute right-6 top-2 flex h-16 w-16 items-center justify-center">
+              <div className="h-14 w-14 rounded-full border-2 border-dashed border-white/40 animate-orbit-3d" />
+            </div>
+          )}
+
+          {catKey === 'conference' && (
+            <div className="perspective-1000 pointer-events-none absolute right-6 top-2 flex h-16 w-16 items-center justify-center">
+              <div className="h-14 w-14 rounded-xl border border-white/40 animate-orbit-3d" />
+            </div>
+          )}
+
+          <CategoryIcon className="pointer-events-none absolute right-3 top-2 h-14 w-14 rotate-12 text-white/25 transition-transform duration-500 animate-bounce-3d group-hover:rotate-0 group-hover:scale-110" />
 
           <span
             className={`relative rounded-full px-3 py-1 text-xs font-bold capitalize shadow-sm transition-transform duration-200 group-hover:scale-105 ${theme.badge}`}
