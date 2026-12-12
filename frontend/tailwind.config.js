@@ -70,6 +70,15 @@ export default {
         bounce3d: {
           '0%, 100%': { transform: 'translateY(0px) scale(1)' },
           '50%': { transform: 'translateY(-10px) scale(1.08)' }
+        },
+        particleRise: {
+          '0%': { transform: 'translateY(24px) scale(0.5)', opacity: '0' },
+          '35%': { opacity: '0.95' },
+          '100%': { transform: 'translateY(-48px) scale(1.15)', opacity: '0' }
+        },
+        ringExpand: {
+          '0%': { transform: 'scale(0.65)', opacity: '0.85' },
+          '100%': { transform: 'scale(1.65)', opacity: '0' }
         }
       },
       animation: {
@@ -86,7 +95,9 @@ export default {
         'tilt-3d': 'tilt3d 6s ease-in-out infinite',
         'spotlight-left': 'spotlightLeft 4.5s ease-in-out infinite',
         'spotlight-right': 'spotlightRight 4.5s ease-in-out infinite',
-        'bounce-3d': 'bounce3d 2.4s ease-in-out infinite'
+        'bounce-3d': 'bounce3d 2.4s ease-in-out infinite',
+        'particle-rise': 'particleRise 3s ease-out infinite',
+        'ring-expand': 'ringExpand 2.2s ease-out infinite'
       }
     }
   },

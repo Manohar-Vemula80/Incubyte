@@ -54,9 +54,14 @@ export default function EventCard({ event, onBookClick, index = 0 }) {
     >
       <div>
         <div
-          className={`holo-sheen relative flex h-20 items-center justify-between overflow-hidden bg-gradient-to-r px-5 ${theme.gradient}`}
+          className={`holo-sheen relative flex h-24 items-center justify-between overflow-hidden bg-gradient-to-r px-5 ${theme.gradient}`}
         >
           <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-45" />
+          <span className="pointer-events-none absolute bottom-1 left-1/4 h-1.5 w-1.5 rounded-full bg-white/75 animate-particle-rise" />
+          <span
+            className="pointer-events-none absolute bottom-1 right-1/3 h-1.5 w-1.5 rounded-full bg-white/75 animate-particle-rise"
+            style={{ animationDelay: '900ms' }}
+          />
 
           {catKey === 'concert' && (
             <>
