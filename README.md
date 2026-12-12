@@ -118,9 +118,10 @@ ADMIN_EMAIL=admin@eventbook.com
 ADMIN_PASSWORD=Admin@123
 ```
 
-Seed the default admin (optional — also runs automatically on server startup) and start the API server:
+Seed the default admin (optional — also runs automatically on server startup), optionally seed 6 sample upcoming events, and start the API server:
 ```bash
 npm run seed
+npm run seed:events   # optional: populates sample upcoming events
 npm start
 ```
 The backend API runs at **`http://localhost:5000`** (`GET /api/health`).
@@ -214,7 +215,7 @@ Full captured test logs are stored in [`Final Deliverables/test-report.md`](./Fi
    - Diagnosed a local MongoDB WiredTiger startup disk-space error (`C:` drive low free space) and relocated the local data directory to `D:\`.
    - Automated headless Chrome end-to-end verification against the live Express + MongoDB + Vite stack and captured screenshots.
 4. **Documentation & Transparency**:
-   - Structured task documentation (`TASK.md` per deliverable) and exported the complete, unedited AI session transcript into [`prompts/`](./prompts/).
+   - Structured task documentation (`TASK.md` per deliverable) and exported the complete, unedited AI session transcripts into [`prompts/`](./prompts/).
 
 ### Reflection on AI Impact
 Using an AI assistant accelerated boilerplate scaffolding (Mongoose schemas, Express error normalization, Tailwind UI layout) and allowed more engineering focus on **domain invariants and concurrency safety**—such as atomic seat decrements, immutable booking-time price snapshots, privilege-escalation prevention on public registration, and strict ownership verification on booking cancellations. Maintaining a Red-Green-Refactor discipline ensured every AI-generated module was immediately validated by deterministic automated tests and live browser verification rather than accepted blindly.
