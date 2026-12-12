@@ -31,147 +31,166 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-5xl items-center px-4 py-10 sm:px-6 lg:px-8">
-      <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12">
+    <div className="relative flex min-h-[calc(100vh-4.1rem)] items-center overflow-hidden bg-gradient-to-br from-[#0d041f] via-[#190935] to-[#130728] px-4 py-10 sm:px-6 lg:px-8">
+      <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-25" />
+      <div className="pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-purple-600/25 blur-3xl animate-float-slow" />
+      <div className="pointer-events-none absolute -right-24 bottom-10 h-80 w-80 rounded-full bg-cyan-500/20 blur-3xl animate-float-reverse" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-fuchsia-600/15 blur-3xl animate-pulse" />
+
+      <div className="relative z-10 mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-8 lg:grid-cols-12">
         <div className="order-2 lg:order-1 lg:col-span-6 animate-fade-in-up">
           <ConcertStageCard />
         </div>
 
         <div className="order-1 lg:order-2 lg:col-span-6">
-          <div className="relative mx-auto max-w-md overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 p-8 shadow-xl shadow-indigo-500/5 backdrop-blur-md animate-fade-in-up transition-shadow duration-300 hover:shadow-2xl hover:shadow-indigo-500/10">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-500" />
-        <div className="text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/30 animate-float-slow animate-glow-pulse">
-            <UserPlus className="h-6 w-6" />
-          </div>
-          <h1 className="mt-4 text-2xl font-bold text-slate-900">Create your account</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Join EventPass to discover and book unforgettable live events
-          </p>
-        </div>
+          <div className="relative mx-auto max-w-md animate-fade-in-up">
+            <div className="pointer-events-none -inset-1 absolute rounded-3xl bg-gradient-to-r from-purple-500/30 via-fuchsia-500/25 to-cyan-400/30 blur-xl" />
 
-        {error && (
-          <div className="mt-5 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">
-            <AlertCircle className="h-4 w-4 shrink-0" />
-            <span>{error}</span>
-          </div>
-        )}
+            <div className="relative overflow-hidden rounded-3xl border border-purple-400/30 bg-[#170933]/85 p-8 text-white shadow-2xl shadow-purple-950/70 backdrop-blur-xl transition-all duration-300 hover:border-purple-400/50">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-400 bg-[length:200%_200%] animate-gradient-shift" />
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-          <div>
-            <label htmlFor="reg-name" className="block text-sm font-medium text-slate-700">
-              Full Name
-            </label>
-            <input
-              id="reg-name"
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Jane Doe"
-              className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
-              required
-            />
-          </div>
-
-          <div>
-            <label htmlFor="reg-email" className="block text-sm font-medium text-slate-700">
-              Email
-            </label>
-            <input
-              id="reg-email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="jane@example.com"
-              className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
-              required
-            />
-          </div>
-
-          <div>
-            <label htmlFor="reg-password" className="block text-sm font-medium text-slate-700">
-              Password
-            </label>
-            <input
-              id="reg-password"
-              type="password"
-              minLength={6}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Minimum 6 characters"
-              className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
-              required
-            />
-          </div>
-
-          <div>
-            <span className="block text-sm font-medium text-slate-700">Register As</span>
-            <div className="mt-1.5 grid grid-cols-2 gap-3" role="radiogroup" aria-label="Account role">
-              <button
-                type="button"
-                role="radio"
-                aria-checked={role === 'user'}
-                onClick={() => setRole('user')}
-                className={`flex items-center gap-2.5 rounded-xl border p-3 text-left transition-all duration-200 active:scale-[0.98] ${
-                  role === 'user'
-                    ? 'border-indigo-500 bg-indigo-50/80 text-indigo-900 shadow-sm ring-2 ring-indigo-200'
-                    : 'border-slate-200 bg-white text-slate-600 hover:border-indigo-200 hover:bg-slate-50'
-                }`}
-              >
-                <span
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
-                    role === 'user' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-500'
-                  }`}
-                >
-                  <User className="h-4 w-4" />
-                </span>
-                <div>
-                  <p className="text-sm font-semibold leading-tight">User</p>
-                  <p className="text-[11px] text-slate-500">Book tickets</p>
+              <div className="text-center">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-white/20 bg-gradient-to-br from-purple-500 via-fuchsia-500 to-cyan-400 text-white shadow-lg shadow-purple-500/40 animate-float-slow animate-glow-pulse">
+                  <UserPlus className="h-6 w-6" />
                 </div>
-              </button>
+                <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-white">
+                  Create your account
+                </h1>
+                <p className="mt-1 text-sm text-purple-200/80">
+                  Join EventPass to discover and book unforgettable live events
+                </p>
+              </div>
 
-              <button
-                type="button"
-                role="radio"
-                aria-checked={role === 'admin'}
-                onClick={() => setRole('admin')}
-                className={`flex items-center gap-2.5 rounded-xl border p-3 text-left transition-all duration-200 active:scale-[0.98] ${
-                  role === 'admin'
-                    ? 'border-violet-500 bg-violet-50/80 text-violet-900 shadow-sm ring-2 ring-violet-200'
-                    : 'border-slate-200 bg-white text-slate-600 hover:border-violet-200 hover:bg-slate-50'
-                }`}
-              >
-                <span
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
-                    role === 'admin' ? 'bg-violet-600 text-white' : 'bg-slate-100 text-slate-500'
-                  }`}
-                >
-                  <ShieldCheck className="h-4 w-4" />
-                </span>
-                <div>
-                  <p className="text-sm font-semibold leading-tight">Admin</p>
-                  <p className="text-[11px] text-slate-500">Manage events</p>
+              {error && (
+                <div className="mt-5 flex items-center gap-2 rounded-xl border border-rose-400/40 bg-rose-950/60 px-3.5 py-2.5 text-sm text-rose-200 animate-pop-bounce">
+                  <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+                  <span>{error}</span>
                 </div>
-              </button>
+              )}
+
+              <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+                <div>
+                  <label htmlFor="reg-name" className="block text-sm font-medium text-purple-100">
+                    Full Name
+                  </label>
+                  <input
+                    id="reg-name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Jane Doe"
+                    className="mt-1.5 w-full rounded-xl border border-purple-400/30 bg-slate-950/55 px-3.5 py-2.5 text-sm text-white placeholder:text-purple-300/45 transition focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/30"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="reg-email" className="block text-sm font-medium text-purple-100">
+                    Email
+                  </label>
+                  <input
+                    id="reg-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="jane@example.com"
+                    className="mt-1.5 w-full rounded-xl border border-purple-400/30 bg-slate-950/55 px-3.5 py-2.5 text-sm text-white placeholder:text-purple-300/45 transition focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/30"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="reg-password" className="block text-sm font-medium text-purple-100">
+                    Password
+                  </label>
+                  <input
+                    id="reg-password"
+                    type="password"
+                    minLength={6}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Minimum 6 characters"
+                    className="mt-1.5 w-full rounded-xl border border-purple-400/30 bg-slate-950/55 px-3.5 py-2.5 text-sm text-white placeholder:text-purple-300/45 transition focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/30"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <span className="block text-sm font-medium text-purple-100">Register As</span>
+                  <div className="mt-1.5 grid grid-cols-2 gap-3" role="radiogroup" aria-label="Account role">
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={role === 'user'}
+                      onClick={() => setRole('user')}
+                      className={`flex items-center gap-2.5 rounded-xl border p-3 text-left transition-all duration-200 active:scale-[0.98] ${
+                        role === 'user'
+                          ? 'border-purple-400 bg-purple-600/30 text-white shadow-md shadow-purple-500/20 ring-2 ring-purple-400/40'
+                          : 'border-purple-400/25 bg-slate-950/45 text-purple-200 hover:border-purple-400/50 hover:bg-purple-900/30'
+                      }`}
+                    >
+                      <span
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
+                          role === 'user'
+                            ? 'bg-gradient-to-br from-purple-500 to-pink-500 text-white shadow-sm'
+                            : 'bg-white/10 text-purple-200'
+                        }`}
+                      >
+                        <User className="h-4 w-4" />
+                      </span>
+                      <div>
+                        <p className="text-sm font-semibold leading-tight">User</p>
+                        <p className="text-[11px] text-purple-200/75">Book tickets</p>
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={role === 'admin'}
+                      onClick={() => setRole('admin')}
+                      className={`flex items-center gap-2.5 rounded-xl border p-3 text-left transition-all duration-200 active:scale-[0.98] ${
+                        role === 'admin'
+                          ? 'border-cyan-400 bg-cyan-500/20 text-white shadow-md shadow-cyan-500/20 ring-2 ring-cyan-400/40'
+                          : 'border-purple-400/25 bg-slate-950/45 text-purple-200 hover:border-cyan-400/50 hover:bg-purple-900/30'
+                      }`}
+                    >
+                      <span
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
+                          role === 'admin'
+                            ? 'bg-gradient-to-br from-cyan-500 to-purple-500 text-white shadow-sm'
+                            : 'bg-white/10 text-purple-200'
+                        }`}
+                      >
+                        <ShieldCheck className="h-4 w-4" />
+                      </span>
+                      <div>
+                        <p className="text-sm font-semibold leading-tight">Admin</p>
+                        <p className="text-[11px] text-purple-200/75">Manage events</p>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="btn-shine w-full rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-cyan-500 py-2.5 text-sm font-semibold text-white shadow-lg shadow-purple-500/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-fuchsia-500/40 active:scale-[0.98] disabled:opacity-50"
+                >
+                  {loading ? 'Creating account...' : 'Create Account'}
+                </button>
+              </form>
+
+              <p className="mt-6 text-center text-sm text-purple-200/80">
+                Already have an account?{' '}
+                <Link
+                  to="/login"
+                  className="font-semibold text-cyan-300 transition-colors hover:text-cyan-200"
+                >
+                  Sign in
+                </Link>
+              </p>
             </div>
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="btn-shine w-full rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 transition-all duration-200 hover:-translate-y-0.5 hover:from-indigo-500 hover:to-violet-500 hover:shadow-lg hover:shadow-indigo-500/30 active:scale-[0.98] disabled:opacity-50"
-          >
-            {loading ? 'Creating account...' : 'Create Account'}
-          </button>
-        </form>
-
-        <p className="mt-6 text-center text-sm text-slate-600">
-          Already have an account?{' '}
-            <Link to="/login" className="font-semibold text-indigo-600 hover:text-indigo-700">
-              Sign in
-            </Link>
-          </p>
           </div>
         </div>
       </div>
