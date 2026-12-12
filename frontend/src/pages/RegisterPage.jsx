@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { UserPlus, AlertCircle } from 'lucide-react';
+import { UserPlus, AlertCircle, User, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getErrorMessage } from '../api/client';
 
@@ -11,6 +11,7 @@ export default function RegisterPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [role, setRole] = useState('user');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -19,7 +20,7 @@ export default function RegisterPage() {
     setError('');
     setLoading(true);
     try {
-      await register({ name, email, password });
+      await register({ name, email, password, role });
       navigate('/');
     } catch (err) {
       setError(getErrorMessage(err, 'Registration failed.'));
@@ -94,6 +95,59 @@ export default function RegisterPage() {
               className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
               required
             />
+          </div>
+
+          <div>
+            <span className="block text-sm font-medium text-slate-700">Register As</span>
+            <div className="mt-1.5 grid grid-cols-2 gap-3" role="radiogroup" aria-label="Account role">
+              <button
+                type="button"
+                role="radio"
+                aria-checked={role === 'user'}
+                onClick={() => setRole('user')}
+                className={`flex items-center gap-2.5 rounded-xl border p-3 text-left transition-all duration-200 active:scale-[0.98] ${
+                  role === 'user'
+                    ? 'border-indigo-500 bg-indigo-50/80 text-indigo-900 shadow-sm ring-2 ring-indigo-200'
+                    : 'border-slate-200 bg-white text-slate-600 hover:border-indigo-200 hover:bg-slate-50'
+                }`}
+              >
+                <span
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
+                    role === 'user' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-500'
+                  }`}
+                >
+                  <User className="h-4 w-4" />
+                </span>
+                <div>
+                  <p className="text-sm font-semibold leading-tight">User</p>
+                  <p className="text-[11px] text-slate-500">Book tickets</p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                role="radio"
+                aria-checked={role === 'admin'}
+                onClick={() => setRole('admin')}
+                className={`flex items-center gap-2.5 rounded-xl border p-3 text-left transition-all duration-200 active:scale-[0.98] ${
+                  role === 'admin'
+                    ? 'border-violet-500 bg-violet-50/80 text-violet-900 shadow-sm ring-2 ring-violet-200'
+                    : 'border-slate-200 bg-white text-slate-600 hover:border-violet-200 hover:bg-slate-50'
+                }`}
+              >
+                <span
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
+                    role === 'admin' ? 'bg-violet-600 text-white' : 'bg-slate-100 text-slate-500'
+                  }`}
+                >
+                  <ShieldCheck className="h-4 w-4" />
+                </span>
+                <div>
+                  <p className="text-sm font-semibold leading-tight">Admin</p>
+                  <p className="text-[11px] text-slate-500">Manage events</p>
+                </div>
+              </button>
+            </div>
           </div>
 
           <button

@@ -96,7 +96,39 @@ describe('Authentication Pages (Login & Register)', () => {
       expect(authApi.register).toHaveBeenCalledWith({
         name: 'Bob Builder',
         email: 'bob@example.com',
-        password: 'Password123!'
+        password: 'Password123!',
+        role: 'user'
+      });
+    });
+  });
+
+  test('allows selecting admin role during registration', async () => {
+    const user = userEvent.setup();
+    authApi.register.mockResolvedValueOnce({
+      token: 'admin-jwt-token',
+      user: { id: 'a2', name: 'Event Admin', email: 'org@example.com', role: 'admin' }
+    });
+
+    render(
+      <MemoryRouter>
+        <AuthProvider>
+          <RegisterPage />
+        </AuthProvider>
+      </MemoryRouter>
+    );
+
+    await user.type(screen.getByLabelText(/full name/i), 'Event Admin');
+    await user.type(screen.getByLabelText(/email/i), 'org@example.com');
+    await user.type(screen.getByLabelText(/password/i), 'Password123!');
+    await user.click(screen.getByRole('radio', { name: /admin/i }));
+    await user.click(screen.getByRole('button', { name: /create account/i }));
+
+    await waitFor(() => {
+      expect(authApi.register).toHaveBeenCalledWith({
+        name: 'Event Admin',
+        email: 'org@example.com',
+        password: 'Password123!',
+        role: 'admin'
       });
     });
   });

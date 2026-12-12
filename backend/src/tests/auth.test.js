@@ -27,16 +27,28 @@ describe('Auth & RBAC API', () => {
       expect(savedUser.passwordHash).not.toBe('Password123!');
     });
 
-    it('should always assign user role even if admin role is passed in public registration', async () => {
+    it('should allow registering as admin when role is explicitly set to admin', async () => {
       const res = await request(app).post('/api/auth/register').send({
-        name: 'Sneaky User',
-        email: 'sneaky@example.com',
+        name: 'New Admin',
+        email: 'newadmin@example.com',
         password: 'Password123!',
         role: 'admin'
       });
 
       expect(res.statusCode).toBe(201);
-      expect(res.body.user.role).toBe('user');
+      expect(res.body.user.role).toBe('admin');
+    });
+
+    it('should reject invalid role values during registration with 400', async () => {
+      const res = await request(app).post('/api/auth/register').send({
+        name: 'Invalid Role User',
+        email: 'badrole@example.com',
+        password: 'Password123!',
+        role: 'superadmin'
+      });
+
+      expect(res.statusCode).toBe(400);
+      expect(res.body.success).toBe(false);
     });
 
     it('should reject duplicate email registration with 409', async () => {

@@ -19,7 +19,7 @@ A full-stack **Event Ticket Booking System** built using Test-Driven Development
 
 ## Overview & Features
 
-- **User Authentication & RBAC**: Secure registration and login with `bcrypt` password hashing and `JWT` Bearer authentication (`user` and `admin` roles). Public registration strictly assigns `role: "user"`, while a default Admin account is idempotently seeded on startup.
+- **User Authentication & RBAC**: Secure registration and login with `bcrypt` password hashing and `JWT` Bearer authentication (`user` and `admin` roles). Registration supports selecting `user` or `admin` role (defaulting to `user`), while a default Admin account is also idempotently seeded on startup.
 - **Upcoming Events Dashboard**: Displays upcoming events chronologically with category badges, event codes, venue, date/time, pricing, and live seat availability.
 - **Multi-Criteria Search & Filtering**: Filter upcoming events by name, venue, category (`concert`, `conference`, `sports`, `theatre`, `other`), date range (`startDate`, `endDate`), and price range (`minPrice`, `maxPrice`).
 - **Atomic Ticket Booking**: Interactive booking modal with live total price calculation. The "Book Tickets" button automatically disables when an event is sold out or has already started.
@@ -150,14 +150,14 @@ Ensure MongoDB is running on `127.0.0.1:27017`, then run:
 cd backend
 npm run test:coverage
 ```
-**Latest Verified Result**: `4 test suites passed, 37 tests passed` (86.64% line coverage, 95.45% function coverage).
+**Latest Verified Result**: `4 test suites passed, 38 tests passed` (86.78% line coverage, 95.45% function coverage).
 
 ### Frontend Tests (Jest + React Testing Library)
 ```bash
 cd frontend
 npm test
 ```
-**Latest Verified Result**: `4 test suites passed, 9 tests passed`.
+**Latest Verified Result**: `4 test suites passed, 10 tests passed`.
 
 Full captured test logs are stored in [`Final Deliverables/test-report.md`](./Final%20Deliverables/test-report.md).
 

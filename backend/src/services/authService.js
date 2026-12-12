@@ -22,16 +22,23 @@ function generateToken(user) {
   );
 }
 
+const VALID_ROLES = ['user', 'admin'];
+
 /**
- * Registers a standard user account. Public registration always enforces role: 'user'.
+ * Registers a user or admin account (defaults to 'user' when role is omitted).
  */
-async function register({ name, email, password }) {
+async function register({ name, email, password, role = 'user' }) {
   if (!name || !email || !password) {
     throw new AppError('Name, email, and password are required.', 400);
   }
 
   if (typeof password !== 'string' || password.length < 6) {
     throw new AppError('Password must be at least 6 characters long.', 400);
+  }
+
+  const normalizedRole = String(role || 'user').trim().toLowerCase();
+  if (!VALID_ROLES.includes(normalizedRole)) {
+    throw new AppError("Role must be either 'user' or 'admin'.", 400);
   }
 
   const normalizedEmail = String(email).trim().toLowerCase();
@@ -45,7 +52,7 @@ async function register({ name, email, password }) {
     name: String(name).trim(),
     email: normalizedEmail,
     passwordHash,
-    role: 'user'
+    role: normalizedRole
   });
 
   const token = generateToken(user);
