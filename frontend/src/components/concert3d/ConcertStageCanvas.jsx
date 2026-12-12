@@ -473,8 +473,8 @@ function ReflectiveWaveGridFloor({ mode }) {
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]}>
         <planeGeometry args={[18, 18]} />
         <MeshReflectorMaterial
-          blur={[260, 80]}
-          resolution={512}
+          blur={[100, 30]}
+          resolution={256}
           mixBlur={0.9}
           mixStrength={35}
           roughness={0.35}
@@ -570,7 +570,7 @@ function CameraRig({ pointerRef, mode }) {
 export default function ConcertStageCanvas({ mode = 'festival', pointerRef }) {
   return (
     <Canvas
-      dpr={[1, 1.75]}
+      dpr={[1, 1.5]}
       camera={{ position: [0, 0.72, 5.5], fov: 46, near: 0.1, far: 40 }}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       className="h-full w-full"

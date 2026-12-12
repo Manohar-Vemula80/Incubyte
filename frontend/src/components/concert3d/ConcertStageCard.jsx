@@ -1,7 +1,5 @@
-import { Component, Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Component, Suspense, lazy, useRef, useState } from 'react';
 import { CalendarDays, Music, QrCode, Sparkles, Ticket } from 'lucide-react';
-
-const ConcertStageCanvas = lazy(() => import('./ConcertStageCanvas'));
 
 function detectWebGLSupport() {
   if (typeof window === 'undefined' || typeof document === 'undefined') return false;
@@ -14,6 +12,22 @@ function detectWebGLSupport() {
   } catch {
     return false;
   }
+}
+
+function is3DSupported() {
+  if (typeof window === 'undefined') return false;
+  const prefersReducedMotion =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return !prefersReducedMotion && detectWebGLSupport();
+}
+
+const loadConcertStageCanvas = () => import('./ConcertStageCanvas');
+const ConcertStageCanvas = lazy(loadConcertStageCanvas);
+
+// Preload 3D chunk immediately on WebGL-capable browsers to eliminate mount waterfall
+if (is3DSupported()) {
+  void loadConcertStageCanvas();
 }
 
 class CanvasErrorBoundary extends Component {
@@ -67,20 +81,9 @@ function ConcertStageFallback() {
  * reduced-motion support, mouse parallax tracking, and graceful fallback.
  */
 export default function ConcertStageCard() {
-  const [canRender3D, setCanRender3D] = useState(false);
+  const [canRender3D] = useState(is3DSupported);
   const [mode, setMode] = useState('festival');
   const pointerRef = useRef({ x: 0, y: 0 });
-
-  useEffect(() => {
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (!prefersReducedMotion && detectWebGLSupport()) {
-      setCanRender3D(true);
-    }
-  }, []);
 
   const handlePointerMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
